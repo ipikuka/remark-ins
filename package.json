@@ -1,6 +1,6 @@
 {
   "name": "remark-ins",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Remark plugin to add ins element in markdown",
   "type": "module",
   "main": "./dist/index.js",
