@@ -43,17 +43,21 @@ declare module "mdast" {
 // the new regex is strict!
 // it doesn't allow a space after the first double equity sign
 // it doesn't allow a space before the last double equity sign
-export const REGEX = /\+\+(?![\s+])([\s\S]*?)(?<![\s+])\+\+/;
-export const REGEX_GLOBAL = /\+\+(?![\s+])([\s\S]*?)(?<![\s+])\+\+/g;
+// added also negative lookbehind for not having a double backslash before (escape prefix)
+export const REGEX = /(?<!\\\\)\+\+(?![\s+])([\s\S]*?)(?<![\s+])(?<!\\\\)\+\+/;
+export const REGEX_GLOBAL = /(?<!\\\\)\+\+(?![\s+])([\s\S]*?)(?<![\s+])(?<!\\\\)\+\+/g;
 
-export const REGEX_STARTING = /\+\+(?![\s]|\++\s)/;
-export const REGEX_STARTING_GLOBAL = /\+\+(?![\s]|\++\s)/g;
+export const REGEX_STARTING = /(?<!\\\\)\+\+(?![\s]|\++\s)/;
+export const REGEX_STARTING_GLOBAL = /(?<!\\\\)\+\+(?![\s]|\++\s)/g;
 
-export const REGEX_ENDING = /(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/;
-export const REGEX_ENDING_GLOBAL = /(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/g;
+export const REGEX_ENDING = /(?<!\\\\)(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/;
+export const REGEX_ENDING_GLOBAL = /(?<!\\\\)(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/g;
 
-export const REGEX_EMPTY = /\+\+\s*\+\+/;
-export const REGEX_EMPTY_GLOBAL = /\+\+\s*\+\+/g;
+export const REGEX_EMPTY = /(?<!\\\\)\+\+\s*\+\+/;
+export const REGEX_EMPTY_GLOBAL = /(?<!\\\\)\+\+\s*\+\+/g;
+
+// for removing the escape prefix (double backslash \\++ ) from escaped insert markers
+const REGEX_ESCAPED_GLOBAL = /\\\\(?=\+\+)/g;
 
 /**
  *
@@ -309,6 +313,11 @@ export const plugin: Plugin<void[], Root> = () => {
 
     // to find empty ins (++++ or ++ ++)
     visit(tree, "text", visitorThird);
+
+    // remove escape prefixes from escaped insert markers
+    visit(tree, "text", (node) => {
+      node.value = node.value.replace(REGEX_ESCAPED_GLOBAL, "");
+    });
   };
 
   return transformer;

@@ -153,4 +153,32 @@ describe("no options - success", () => {
       "
     `);
   });
+
+  // ******************************************
+  it("does not convert double-backslash-escaped ++ markers into <ins> elements", async () => {
+    const input = dedent(String.raw`
+      In C++, x++ increments x.
+
+      In C\\\\++, x\\\\++ increments x.
+
+      In C++, x\\\\++ increments x.
+
+      In C\\\\++, x++ increments x.
+
+      In C++, **bold comment** x++ increments x.
+
+      In C\\\\++, **bold comment** x++ increments x.
+    `);
+
+    expect(await process(input)).toMatchInlineSnapshot(`
+      "
+      <p>In C<ins class="remark-ins">, x</ins> increments x.</p>
+      <p>In C++, x++ increments x.</p>
+      <p>In C++, x++ increments x.</p>
+      <p>In C++, x++ increments x.</p>
+      <p>In C<ins class="remark-ins">, <strong>bold comment</strong> x</ins> increments x.</p>
+      <p>In C++, <strong>bold comment</strong> x++ increments x.</p>
+      "
+    `);
+  });
 });

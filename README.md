@@ -103,6 +103,34 @@ Here are some bad usage, and will not work.
 ++text with unwanted space ++
 ```
 
+#### Escaping `++` markers
+
+To render literal `++` characters without converting them into an `<ins>` element, escape either or both markers with a double backslash (`\\`).
+
+For example, the following Markdown:
+
+```markdown
+In C++, x++ increments x.
+
+In C\\++, x\\++ increments x.
+
+In C\\++, x++ increments x.
+
+In C++, x\\++ increments x.
+```
+
+will produce:
+
+```html
+<p>In C<ins class="remark-ins">, x</ins> increments x.</p>
+<p>In C++, x++ increments x.</p>
+<p>In C++, x++ increments x.</p>
+<p>In C++, x++ increments x.</p>
+```
+
+> [!NOTE]
+> A single backslash (`\`) is not sufficient to escape `++` markers because `remark-ins` operates at the mdast level, where standard Markdown backslash escapes have already been processed. Use a double backslash (`\\`) instead.
+
 ## It is more flexible and powerful
 
 As of version `^1.1.0`, **`remark-ins`** can handle also the syntax containing other markdown phrases like `strong`, `emphasis`, `link` etc. For example:
