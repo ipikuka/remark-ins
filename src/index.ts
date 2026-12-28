@@ -43,21 +43,22 @@ declare module "mdast" {
 // the new regex is strict!
 // it doesn't allow a space after the first double equity sign
 // it doesn't allow a space before the last double equity sign
-// added also negative lookbehind for not having a double backslash before (escape prefix)
-export const REGEX = /(?<!\\\\)\+\+(?![\s+])([\s\S]*?)(?<![\s+])(?<!\\\\)\+\+/;
-export const REGEX_GLOBAL = /(?<!\\\\)\+\+(?![\s+])([\s\S]*?)(?<![\s+])(?<!\\\\)\+\+/g;
+// added also negative lookbehind for not having a backslash before (escape prefix);
+// it is one backslash in the text, since markdown turns the double backslash into one
+export const REGEX = /(?<!\\)\+\+(?![\s+])([\s\S]*?)(?<![\s+])(?<!\\)\+\+/;
+export const REGEX_GLOBAL = /(?<!\\)\+\+(?![\s+])([\s\S]*?)(?<![\s+])(?<!\\)\+\+/g;
 
-export const REGEX_STARTING = /(?<!\\\\)\+\+(?![\s]|\++\s)/;
-export const REGEX_STARTING_GLOBAL = /(?<!\\\\)\+\+(?![\s]|\++\s)/g;
+export const REGEX_STARTING = /(?<!\\)\+\+(?![\s]|\++\s)/;
+export const REGEX_STARTING_GLOBAL = /(?<!\\)\+\+(?![\s]|\++\s)/g;
 
-export const REGEX_ENDING = /(?<!\\\\)(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/;
-export const REGEX_ENDING_GLOBAL = /(?<!\\\\)(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/g;
+export const REGEX_ENDING = /(?<!\\)(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/;
+export const REGEX_ENDING_GLOBAL = /(?<!\\)(?<!\s|\s\+|\s\+|\s\+|\s\+)\+\+/g;
 
-export const REGEX_EMPTY = /(?<!\\\\)\+\+\s*\+\+/;
-export const REGEX_EMPTY_GLOBAL = /(?<!\\\\)\+\+\s*\+\+/g;
+export const REGEX_EMPTY = /(?<!\\)\+\+\s*\+\+/;
+export const REGEX_EMPTY_GLOBAL = /(?<!\\)\+\+\s*\+\+/g;
 
-// for removing the escape prefix (double backslash \\++ ) from escaped insert markers
-const REGEX_ESCAPED_GLOBAL = /\\\\(?=\+\+)/g;
+// for removing the escape prefix (backslash \++ in the text, \\++ in markdown) from escaped insert markers
+const REGEX_ESCAPED_GLOBAL = /\\(?=\+\+)/g;
 
 /**
  *

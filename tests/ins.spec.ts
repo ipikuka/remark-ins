@@ -159,15 +159,15 @@ describe("no options - success", () => {
     const input = dedent(String.raw`
       In C++, x++ increments x.
 
-      In C\\\\++, x\\\\++ increments x.
+      In C\\++, x\\++ increments x.
 
-      In C++, x\\\\++ increments x.
+      In C++, x\\++ increments x.
 
-      In C\\\\++, x++ increments x.
+      In C\\++, x++ increments x.
 
       In C++, **bold comment** x++ increments x.
 
-      In C\\\\++, **bold comment** x++ increments x.
+      In C\\++, **bold comment** x++ increments x.
     `);
 
     expect(await process(input)).toMatchInlineSnapshot(`
